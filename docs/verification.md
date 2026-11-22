@@ -13,6 +13,10 @@ about every future agent run.
 - The locally supplied Codex skill validator accepted all seven SKILL.md files.
 - Workflow YAML parsed successfully; permissions are contents-read only and
   checkout/setup-python references are pinned to inspected official commit SHAs.
+- [The first hosted CI run](https://github.com/lexSlus/ai_skills/actions/runs/45046653409)
+  passed both matrix jobs, Python 3.11 and 3.14, on implementation commit
+  `52eea13de50bb15ff8b401a61f420d8fa277a75a`. Each ran bundle validation and all
+  37 tests. All 34 published file blobs matched the reviewed local contents.
 - Bundle text was checked for whitespace errors and accidental project-specific
   material. No credentials or private project data are included.
 
@@ -64,8 +68,8 @@ and the installation/update check above.
   explicit installed skill/profile paths. Static profile validation is separate.
 - The local Codex CLI wrapper could not start because its platform binary was
   missing. It was not repaired as an unrelated machine configuration change.
-- Python 3.11 was not available locally. The included CI matrix exercises it and
-  Python 3.14; actual hosted run status must be checked on GitHub after publication.
+- Python 3.11 was not available locally; its verification was performed in the
+  hosted CI run linked above. Later revisions need their own current CI results.
 - No UI/browser flow, high-risk migration, real remote PR publication, timeout
   recovery, production deploy or hostile concurrent filesystem attack was tested.
 - Instructions do not technically enforce least privilege, concurrency or consent.
