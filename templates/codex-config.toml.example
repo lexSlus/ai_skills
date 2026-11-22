@@ -1,0 +1,8 @@
+# Review and merge manually into the appropriate Codex config.
+# Do not replace an existing config or change its permissions/MCP entries.
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
