@@ -8,6 +8,7 @@ description: Investigate a software bug or proposed change before implementation
 Use the shared [protocol](../ai-workflow/references/protocol.md). Read the request
 and applicable project guidance, then trace the actual execution/data path. Find
 existing helpers and consumers before proposing new abstractions.
+Identify native requirements/CI sources for the task's single CI plan.
 
 - For a bug, collect the exact symptom, environment and reproduction. Locate the
   last successful boundary and distinguish a root cause from a correlated log.

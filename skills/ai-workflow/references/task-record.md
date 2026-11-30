@@ -1,39 +1,34 @@
-# Task Record Template
+# Cold Handoff / Task Record
 
-Keep this record local unless the user authorizes sharing. Delete template hints
-when filling it. No raw secrets, customer data or full transcripts.
+Keep local unless sharing is authorized. Replace hints with current facts/deltas,
+accessible refs, no history dump, copied instructions, secrets or raw private logs.
 
-## Request and Agreement
+## Agreement and Sources
 
-- Task ID and objective:
-- Scope and non-goals:
-- User decisions and unresolved questions:
-- Acceptance criteria, each with a verification method:
+- Task / original objective and criteria (text or immutable request ref):
+- Scope/ownership/non-goals; approval refs; native guidance/profile/skill refs:
+- Research/decisions/plan refs; facts versus hypotheses:
 
-## Working State
+## Exact State and Evidence
 
-- Repository, worktree, branch and base commit:
-- Starting dirty files and ownership:
-- Snapshot ID and check-plan revision:
-- Current stage and next action:
-- Active/completed agent IDs, roles and actual models:
-- Repair cycles used (default maximum two):
+- Absolute worktree, branch, base, HEAD/snapshot; initial dirty ownership:
+- Complete diff ref including staged/unstaged/new files; behavioral delta:
+- Single [CI plan](ci-plan.md) ID/revision/source refs/rows; authorized check env:
+- Row results: snapshot, command/cwd/runtime/env, exit, evidence refs and limits:
+- Independent reviewer/model, mode (plan/diff), exact revision/snapshot,
+  findings/resolutions/evidence or pending:
+- Target stage: READY / BLOCKED / STALE; tests/review refs, gaps, risks:
 
-## Evidence
+## Delta and Next Actor
 
-- Research: facts, code references, hypotheses:
-- Plan and risk routing:
-- Changed paths and behavioral effects:
-- Checks: exact command, cwd, exit code, result, snapshot:
-- Reviews: reviewer identity, snapshot, findings and resolution:
-- Missing verification and residual risk:
+- Since prior handoff: changed decisions/evidence; stale items and reason:
+- Actual actors/models, writer stopped/active, repair cycles used (max two):
+- Unresolved decisions; next actor/action; allowed/prohibited side effects:
+- If publishing: destination/base/head/diff, CI effects, approval ref, actual or
+  unknown outcome needing safe read-back:
+- Only if triggered: release-check scope/approval/serving-identity/results refs;
+  or recurrence/missed-control/prevention red-green evidence refs (no second record):
 
-## Publication
-
-- Proposed repository, remote, base/head branches and commit:
-- Visibility, title, body and expected CI side effects:
-- User confirmation for commit/push/draft PR, if any:
-- Actual remote outcome and read-back verification:
-
-This record is not a source of authorization by itself. On resume, verify any
-approval against the live conversation and unchanged proposed action.
+Resume by revalidating sources/state/evidence and conversation approvals, not
+trusting status. Fresh review starts from original criteria and actual diff.
+Synthetic [example](cold-handoff-example.md) (not mandatory reading).

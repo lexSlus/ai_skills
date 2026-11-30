@@ -27,9 +27,12 @@ scope or promise that an untested change works.
 
 Owner: Astra coordinator. Input: requirements and researched evidence. Specify
 observable acceptance criteria, non-goals, compatibility, writer ownership and
-real check commands. Output: a plan and decisions needing user agreement. A
+one source-derived CI plan. Output: a plan and decisions needing user agreement. A
 material scope change returns here. A small task need not acquire a long design
 document; a risky contract change cannot skip consumer analysis.
+Resolve behavior-changing ambiguity from evidence or concrete owner alternatives.
+Material risk triggers existing `ai-review` plan mode before affected code, bound
+to the exact plan revision; this is not owner agreement or later diff review.
 
 ## 4. ai-implement: One Writer
 
@@ -42,11 +45,14 @@ change for legitimate requirements, never merely to hide failures. No publishing
 ## 5. ai-verify: Real Checks
 
 Owner: writer or coordinator using actual commands, not another mandatory LLM.
-Input: the check plan and exact source state. Inspect commands for side effects,
+Input: the same CI plan and exact source state. Inspect commands for side effects,
 run project-native tests/builds and capture exit codes. The snapshot helper binds
 evidence to tracked and unignored files, not to a claim in an agent's message.
 Output: passed, failed, unavailable and inapplicable checks separately. It is not
-a universal CI runner, a security sandbox or production verification.
+a universal CI runner or security sandbox. Optional release mode prepares checks
+during review and, after confirmed deployment and separate live authorization,
+binds read-only evidence to actual serving versions/config and bounded scope.
+Local/CI passes never substitute for that evidence.
 
 ## 6. ai-review: Independent Assessment
 
@@ -56,6 +62,9 @@ actual diff/snapshot and evidence, not just the builder's summary. Output:
 prioritized, substantiated findings and remaining test gaps. Reviewers do not edit
 the implementation. Freeze writes during review; source changes invalidate
 affected findings. Missing browser access cannot become a passed visual check.
+Plan mode instead receives the exact plan revision, original criteria and consumer
+evidence, and tests risky decisions against counterexamples/checks before code.
+Both modes use the existing reviewer; neither approves publication or live access.
 
 ## 7. ai-pr: Human Publication Decision
 
@@ -69,7 +78,8 @@ write. Existing user edits do not become part of a commit by convenience.
 ## Typical Agent Counts
 
 - Small bug: primary Astra, one Sol builder, then one separate Astra reviewer.
-- Risky change: primary Astra, one Astra builder, then separate Astra review.
+- Risky change: primary Astra, independent plan review, one Astra builder, then
+  independent diff review; the existing reviewer role serves both review modes.
 - UI change: add a Sol UI reviewer alongside code review when a browser is usable.
 - Security-sensitive work: add Astra security review; queue roles if both helper
   slots are occupied. Completed helpers are closed when their results are captured.
@@ -81,8 +91,9 @@ of the same snapshot cannot.
 
 ## Reuse in Another Project
 
-Install the same bundle, then fill the [project template](../templates/project.md)
-from that repository's real commands and contracts. Add domain skills separately
+Install the same bundle, then maintain the compact [project profile](../templates/project.md)
+linking that repository's native rules, requirements, CI and safe checks. The
+installer never owns this profile. Add domain skills separately
 and reference them from project guidance. Do not bake a client's stack, cloud
 account, scraper flow, credentials or repository names into these generic skills.
 MCP access remains project/account-specific and is not installed by this bundle.

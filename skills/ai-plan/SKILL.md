@@ -16,7 +16,8 @@ Produce a short plan containing:
 3. Acceptance criteria and a concrete check for each.
 4. Data/API compatibility, error behavior, retries and partial results where relevant.
 5. Implementation steps and the chosen writer/review roles.
-6. Commands to run, environment prerequisites and possible external side effects.
+6. One source-derived [CI plan](../ai-workflow/references/ci-plan.md), reused by
+   later stages (triggers/inputs, faithful local coverage, CI-only/unknown limits).
 7. Risks, reversibility and decisions requiring the user.
 
 Use project-native tooling; no new framework, dependency, fallback or abstraction

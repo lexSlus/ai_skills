@@ -5,39 +5,33 @@ description: Coordinate a scoped software change through research, planning, imp
 
 # Coordinate Development
 
-Read [the protocol](references/protocol.md). Use [routing](references/routing.md)
-to select roles; do not spawn every role by default. The primary session is the
-coordinator, not another worker. Confirm its model rather than claiming to change
-it with instructions. Ask the user to select Astra when necessary.
+Read [protocol](references/protocol.md) and [routing](references/routing.md).
+The primary coordinates; confirm its actual model, asking the user to select Astra
+if needed. Instructions cannot change models. Launch only relevant roles.
 
-1. Establish the authorized task, repository, working tree state and applicable
-   project guidance. Local tasks do not require an issue or GitHub connection.
-2. Check that the installed `ai-*` skills, selected models and subagent tools are
-   available. This workflow requests real delegation for implementation/review.
-   If unavailable, describe the limitation and ask whether to continue as a
-   single-agent task; never present a self-review as independent review.
-3. Use `ai-research` and `ai-plan`. Delegate a separate research question only when
-   it helps; otherwise the worker researches before editing. Do not let an intake
-   agent reject or rescope the user's request without surfacing that decision.
-4. For a material or high-risk plan, wait for user agreement before implementation.
-   An already approved plan need not be approved again unless its scope changes.
-5. Assign one writer with explicit ownership. Use the selected builder profile and
-   `ai-implement`; give it the handoff packet, not the full conversation history.
-6. Run `ai-verify`. Failed checks return to the same writer with actual evidence.
-   Missing checks or an unavailable environment are not successful verification.
-7. Stop writes and start the separate Astra reviewer with `ai-review`. Add UI or
-   security review only if applicable. Wait for all required reviews. Validate
-   findings before asking the writer to fix them. Re-run checks after edits.
-8. After at most two repair cycles, unresolved or disputed findings go to the user
-   with evidence and options. Do not reset the counter by spawning new workers.
-9. Report fulfilled acceptance criteria, test results, review findings and residual
-   risk. Use `ai-pr` only if publication is requested or offer it as a question.
+1. Establish task/repository/Git/native guidance; verify the manually owned profile
+   against sources. No issue/GitHub connection required.
+2. Confirm installed skills/models/delegation tools. Real implementation/review
+   delegation is required; if unavailable, disclose and ask about single-agent
+   work. Never label self-review independent.
+3. Use `ai-research` and `ai-plan` for the single CI plan before code. Delegate
+   research only if useful; otherwise the worker researches. Surface rejection/rescope.
+4. Meet protocol implementation readiness; wait for material/high-risk plan agreement,
+   without re-asking for unchanged approved scope.
+5. Give one selected builder `ai-implement`, explicit ownership and the handoff,
+   not conversation history.
+6. Run `ai-verify`; return failures with evidence to that writer, not a false pass
+   for missing checks/environment.
+7. Freeze writes; run separate Astra `ai-review`, with UI/security only if applicable.
+   Await required reviews, validate findings, then repair and rerun affected checks.
+8. After two repair cycles, escalate unresolved/disputed findings with evidence/options.
+   New workers do not reset the counter.
+9. Report protocol stage/snapshot/evidence/risks; use `ai-pr` only if requested or ask.
 
-Keep a compact task record using [the template](references/task-record.md), either
-in the session or in a user-approved local artifact location. Save enough to
-resume; never put credentials or raw private logs into it. A completed agent
-thread is closed once its useful results have been captured.
+Keep the [task record](references/task-record.md) in session or approved local
+storage, sufficient to resume without credentials/private raw logs. Capture useful
+results and close completed helpers.
 
-No push, PR, remote comment, merge, release, deployment or production mutation is
-implied by completing this workflow. A prior publication approval does not cover
-a changed diff, destination or newly discovered external side effect.
+Completion permits no push/PR/comment/merge/release/deploy/production mutation.
+Changed diff, destination or discovered external side effects invalidate affected
+publication approval.

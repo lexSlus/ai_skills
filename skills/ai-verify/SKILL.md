@@ -1,39 +1,37 @@
 ---
 name: ai-verify
-description: Verify a code change with actual project checks and snapshot-bound evidence, distinguishing passed, failed, missing and inapplicable checks before review or publication.
+description: Verify local changes with real checks and snapshot-bound evidence; optionally prepare release checks during review and verify an explicitly authorized live version after deployment.
 ---
 
-# Verify the Actual Snapshot
+# Verify the Actual Version
 
-Read the shared [protocol](../ai-workflow/references/protocol.md). Discover checks
-from the approved plan, project guidance, manifests and CI. Inspect commands and
-their hooks before running them. Never invent a universal test command.
+Read [protocol](../ai-workflow/references/protocol.md); reconcile the same CI plan
+with native sources and actual coverage. Inspect commands/hooks before execution.
 
-1. Identify the repository and approved test environment. If there is no initial
-   Git commit, report that prerequisite; do not fabricate a base revision.
+Default to local mode. For agreed release work, use the protocol's conditional
+[deployed checks](references/deployed-checks.md); source snapshots are not serving identity.
+
+## Local Mode
+
+1. Identify repo/approved test environment. Report missing initial Git commit;
+   never fabricate a base.
 2. Run `python3 <this-skill>/scripts/snapshot.py --repo <worktree>` and record the
-   JSON output. This only reads Git/source state; it does not execute project code.
-3. Run the actual agreed checks. Capture command, cwd, exit status and concise
-   results. A timeout, unavailable service or missing tool is not a pass.
-4. Repeat the snapshot. Source changes invalidate the preceding checks unless the
-   precise effect is understood and the affected checks are rerun.
-5. Map evidence to acceptance criteria, not just a green process exit. For UI use
-   an approved local/test browser environment; for integrations distinguish mocks,
-   staging and production. Note any environment behavior that remains untested.
+   JSON output; it reads Git/source without executing project code.
+3. Run agreed checks; capture command/cwd/exit/result. Timeout, unavailable services
+   or missing tools are not passes.
+4. Repeat snapshot; explain drift and rerun affected checks.
+5. Map evidence to criteria, not just exits. Use approved local/test UI environments;
+   distinguish mocks/staging/production and untested environment behavior.
 
-The helper hashes tracked and non-ignored untracked files, including local edits,
-symlink targets as text, executable bits, Git HEAD and the index listing. Staged-only
-changes therefore alter the fingerprint. Global ignore rules are not loaded;
-project-local ignore rules apply. It excludes ignored files, other Git metadata,
-dependency/service state and repository files outside the worktree (for example
-submodule contents). It refuses submodules rather than
-claiming to cover them. It is a drift detector, not a tamper-proof security gate.
-Ignored configuration and relevant external state must be recorded separately.
+The helper hashes tracked/non-ignored untracked files, local edits, symlink target
+text, executable bits, HEAD and index listing: staged-only changes alter it. Only
+project-local ignore rules apply, not global ones. It excludes ignored files, other
+Git metadata, dependency/service state and files outside the worktree; submodules
+are refused. It detects drift, not tamper-proof security. Record relevant ignored
+config/external state separately.
 
-Store artifacts outside the source snapshot or in a deliberately ignored local
-location. Do not overwrite `.gitignore` to accommodate this skill. Keep secrets
-and private raw logs out of committed reports.
+Store artifacts outside the snapshot or deliberately ignored locally; never
+overwrite `.gitignore` for this skill. No secrets/private raw logs in committed reports.
 
-Return the exact snapshot, commands/results, criterion coverage and remaining
-limits. A failed required check blocks readiness unless the user explicitly
-accepts an accurately reported exception; it never becomes a reported pass.
+Return snapshot, plan-linked results, criterion coverage, limits and stage-relative
+status per protocol. Accepted exceptions never turn failed/missing checks into passes.

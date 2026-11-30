@@ -1,10 +1,55 @@
 # Verification Record
 
+## Conditional Routes Revision 0.5.0
+
+2026-11-29, local macOS with Python 3.14.7:
+
+- `python3 scripts/validate.py`: PASS, exit 0.
+- `python3 -m unittest discover -s tests -v`: 39 tests passed, exit 0.
+- `git diff --check`: exit 0, no whitespace errors.
+- Existing tests cover payload installation, repeat-install/update idempotency,
+  conflict/drift refusal, native-setting preservation and snapshot behavior. The
+  installer, snapshot helper, CI gates and model assignments are unchanged.
+- Conditional references add plan review, authorized version-bound release checks
+  and local recurrence prevention. Positive/negative behavioral examples are in
+  [acceptance](acceptance.md); these examples were not executed as agent scenarios.
+- No new automated behavioral enforcement is claimed: validation checks structure,
+  not instruction compliance. No live service, browser flow or real client install
+  was exercised. Coordinator-led cold/install scenarios and independent review
+  remain separate, pending evidence.
+
+Python 3.11 and hosted CI were not run for this revision. Local tests cannot prove
+production behavior, agent/model availability or that a serving version is correct.
+The source fingerprint and unchanged offline context-audit results belong to the
+exact final handoff, not an inferred deployment or approval.
+
+## Portable Handoff Revision 0.4.0
+
+2026-11-29, local macOS with Python 3.14.7:
+
+- `python3 scripts/validate.py`: PASS, exit 0.
+- `python3 -m unittest discover -s tests -v`: 39 tests passed, exit 0 (baseline: 37).
+- Focused installer suite: 21 tests passed, exit 0.
+- `git diff --check`: exit 0, no whitespace errors.
+- New disposable two-project test runs native unittest and doctest checks, installs
+  the same bundle in both, updates only one with a same-version payload delta,
+  checks manifest hashes, and preserves both native rules/profiles/config/CI plus
+  the other's managed bytes, timestamps and manifest. Repeat update is unchanged.
+- No installer or snapshot-helper behavior, agent roles, dependencies or CI gates
+  changed. No real client installation or publication was performed.
+
+Python 3.11 is unavailable locally; this revision has no hosted CI evidence.
+Independent coordinator review and fresh-client behavioral acceptance remain
+pending. Fixture/static checks do not establish LLM compliance. Context comparison
+is performed separately by the coordinator, not by tooling in this bundle.
+
+## Earlier Baseline (Not Evidence for 0.4.0)
+
 Date: 2026-11-22. Tests used disposable local repositories; no production data or
 credentials were needed. This report describes observed checks, not a guarantee
 about every future agent run.
 
-## Automated Checks
+### Automated Checks
 
 - Python 3.14.7 on macOS: `python3 -m unittest discover -s tests -v` passed all
   37 tests, exit 0.
@@ -27,7 +72,7 @@ deletions, executable bits, index-only changes, submodules, fsmonitor suppressio
 and inherited Git configuration/repository isolation. Partial IO failure is not
 transactional; the recovery limits remain documented in [security](security.md).
 
-## Independent Bundle Review
+### Independent Bundle Review
 
 A separate reviewer found four issues in the first draft: Git fsmonitor execution,
 test-fixture escape through inherited Git variables, missing staged-content
@@ -37,7 +82,7 @@ the 37 tests and independent reproductions, confirmed the fixes and found no
 remaining blocker within that scope. An index-description mismatch was also
 corrected. This is a scoped review, not a security certification.
 
-## Native Agent Pilot
+### Native Agent Pilot
 
 A disposable integer-pagination bug exercised the installed instructions with a
 primary coordinator, a separate builder requested as `gpt-6.1-sol`, and an
@@ -61,7 +106,7 @@ This verifies a bounded handoff, not every scenario in
 fingerprint format; the final helper was subsequently covered by regression tests
 and the installation/update check above.
 
-## What Is Not Claimed
+### What Is Not Claimed
 
 - Automatic discovery/invocation of custom TOML profiles in a fresh client session
   was not tested. The native delegation tool used explicit model arguments and

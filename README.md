@@ -37,6 +37,11 @@ flowchart TD
   and two repair cycles before asking the user for a decision.
 - No automatic push, PR, merge, deployment, or production data mutation.
 
+Materially risky plans use the existing independent reviewer before code; ordinary
+fixes do not add a gate. Optional release evidence is prepared during review and
+run only after deployment with separate live scope/budget approval. Demonstrated
+recurrence adds the smallest project-local prevention, not more roles or loops.
+
 See [the protocol](skills/ai-workflow/references/protocol.md),
 [role selection](skills/ai-workflow/references/routing.md), and
 [security boundaries](docs/security.md).
@@ -63,9 +68,9 @@ namespaced skills, agent profiles and installation manifest. It does not change
 your Codex model, permissions, MCP connections, AGENTS.md, Git settings or CI.
 It makes no network requests and executes no project commands.
 
-1. Review [the project template](templates/project.md). Incorporate the relevant
-   facts into your existing project guidance, or create `AI_WORKFLOW.md` and link
-   it from your existing `AGENTS.md`. Do not replace team instructions.
+1. Fill the compact, manually owned [project profile](templates/project.md) in
+   existing guidance or `AI_WORKFLOW.md` linked from `AGENTS.md`. Link native
+   requirements/rules, CI, safe checks and approvals; do not replace team rules.
 2. Review [the optional Codex config](templates/codex-config.toml.example). Merge
    it manually only if appropriate. A runtime concurrency cap requires this
    configuration; a sentence in a skill is not an enforcement mechanism.
@@ -78,6 +83,11 @@ It makes no network requests and executes no project commands.
 
 Skills can be selected automatically when their descriptions match, or invoked
 explicitly. A matching skill never constitutes approval for external actions.
+Each task derives one [CI plan](skills/ai-workflow/references/ci-plan.md) before
+coding and reuses it through review. Stage-relative readiness is snapshot-bound:
+locally ready to propose a draft with hosted-only checks pending is not merge-ready
+or permission to publish. Use a compact [cold handoff example](skills/ai-workflow/references/cold-handoff-example.md)
+to resume without copying conversation history; fresh review still checks originals.
 
 ## Bundle Contents
 
@@ -105,6 +115,10 @@ python3 scripts/install.py --project /absolute/path/to/project --update --apply
 ```
 
 Updates require the previous manifest and refuse locally edited installed files.
+Version `0.5.0` adds conditional plan review, release evidence and recurrence
+prevention to the `0.4.0` profile/check-plan/handoff revision. Manifests hash every managed file, so even
+same-version payload changes remain distinguishable. Profiles/native settings
+remain manually owned and outside the managed payload.
 There is no force-overwrite flag. New upstream files that conflict also stop the
 whole preflight. A failure during writing can leave a partial installation;
 rerunning checks contents rather than forcing an overwrite. Removed upstream

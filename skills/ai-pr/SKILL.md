@@ -12,8 +12,9 @@ approval boundary, not an automated consequence of a successful review.
 
 Verify the account, remote repository, visibility, actual base branch, head
 branch and exact diff. Read Git status and identify which files belong to this
-task. Inspect relevant CI to explain what a push or PR may trigger; a draft PR
-can still run Actions. Check the diff and proposed text for credentials/private
+task. Reconcile the single CI plan and push/PR effects; a draft can still run CI.
+Distinguish locally READY to propose from hosted checks pending, never merge-ready
+or publication consent. Check the diff and proposed text for credentials/private
 material without echoing secret values. Verify current check/review snapshots.
 
 Present the intended commit (if needed), files, push destination, base/head,
